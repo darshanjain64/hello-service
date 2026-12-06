@@ -32,5 +32,8 @@ jobs:
         uses: docker/build-push-action@v6
         with:
           context: .
+          platforms: linux/amd64,linux/arm64
           push: true
-          tags: ${{ env.REGISTRY }}/${{ github.repository }}:${{ github.sha }}
+          tags: |
+            ghcr.io/darshanjain64/hello-service:latest
+            ghcr.io/darshanjain64/hello-service:${{ github.sha }}
